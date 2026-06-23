@@ -30,6 +30,8 @@ function SectionA() {
   // Declare a variable called myName and assign it your first name as a string.
   // Declare a variable called myCity and assign it the city you are from.
 
+  const myName = "Alex"
+  const myCity = "Chicago"
 
   // A2.
   // Inside the return below, add a <p> tag that displays your name.
@@ -40,7 +42,6 @@ function SectionA() {
   //      If you don't embed the value correctly,
   //      React treats the text literally and prints the
   //      variable name instead of its value.
-
 
   // A3.
   // Using your myName variable, display your name in all uppercase inside a <p> tag.
@@ -56,13 +57,27 @@ function SectionA() {
   // EXPLAIN: What is JSX? How is it different from plain HTML?
   //          Why do you need curly braces to embed a variable's value?
   //
-  //          answer:
+  //          answer: JSX is a syntax that lets us write HTML-looking markup
+  //          directly inside our JavaScript files. It looks like HTML, but it
+  //          is not HTML — under the hood it gets converted into regular
+  //          JavaScript function calls that build the page. The difference
+  //          from plain HTML is that JSX can hold live JavaScript values and
+  //          logic mixed in with the markup. Curly braces {} are how we tell
+  //          JSX "this part is JavaScript, not text" — without them, JSX
+  //          would just print the variable name itself as plain text instead
+  //          of running it as code and showing its value.
+
+  const sum = 25 + 17
 
   return (
     <div>
       <h2>Section A — JSX Basics</h2>
       {/* Your output goes below this line */}
-
+      <p>{myName}</p>
+      <p>{myCity}</p>
+      <p>{myName.toUpperCase()}</p>
+      <p>{myName.length}</p>
+      <p>25 + 17 = {sum}</p>
     </div>
   )
 }
@@ -87,6 +102,18 @@ function SectionA() {
 //
 // Write PageHeader here:
 
+function PageHeader() {
+  return (
+    <header>
+      <h1>My React App</h1>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+  )
+}
 
 // B2.
 // Create a component called PageFooter.
@@ -94,6 +121,13 @@ function SectionA() {
 //
 // Write PageFooter here:
 
+function PageFooter() {
+  return (
+    <footer>
+      <p>2026 TTP</p>
+    </footer>
+  )
+}
 
 function SectionB() {
   // B3.
@@ -104,14 +138,20 @@ function SectionB() {
   //          Why do we split UI into separate components instead of
   //          writing everything inside one big function?
   //
-  //          answer:
-
+  //          answer: A React component is just a JavaScript function that
+  //          returns JSX — a piece of the page. We split the UI into
+  //          separate components so each one only has to worry about one
+  //          job (a header, a footer, a card, etc). This makes the code
+  //          easier to read, easier to fix when something breaks, and lets
+  //          us reuse the same piece of UI in more than one place instead
+  //          of retyping it every time.
 
   return (
     <div>
       <h2>Section B — Your Own Components</h2>
       {/* Render your components below */}
-
+      <PageHeader />
+      <PageFooter />
     </div>
   )
 }

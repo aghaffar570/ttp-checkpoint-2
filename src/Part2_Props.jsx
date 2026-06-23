@@ -25,11 +25,24 @@
 // The StudentBadge component below is hardcoded — it always shows the same text.
 // we will update this soon.
 
-function StudentBadge() {
+function StudentBadge(props) {
   return (
     <div>
-      <h3>Student Name</h3>
-      <p>Grade: 0</p>
+      <h3>{props.name}</h3>
+      <p>Grade: {props.grade}</p>
+    </div>
+  )
+}
+
+// A3.
+// Create a new component called TeacherCard from scratch.
+// It should accept props and display a teacher's name and the subject they teach.
+
+function TeacherCard(props) {
+  return (
+    <div>
+      <h3>{props.name}</h3>
+      <p>Teaches: {props.subject}</p>
     </div>
   )
 }
@@ -52,9 +65,7 @@ function SectionA() {
   // Hint2: think about how properties are added and accessed on objects.
 
   // A3.
-  // Create a new component called TeacherCard from scratch.
-  // It should accept props and display a teacher's name and the subject they teach.
-  // Render it once below your badges with real values passed in.
+  // Render TeacherCard once below your badges with real values passed in.
   //
   // This shows that props work the same way on any component you build.
   //
@@ -62,16 +73,26 @@ function SectionA() {
   //          Can you change a prop's value inside the component that receives it?
   //          Why or why not?
   //
-  //          answer:
+  //          answer: Props are how a parent component passes data down into
+  //          a child component, the same way arguments are passed into a
+  //          regular function. The component reads them off a single object
+  //          called props (e.g. props.name). You cannot change a prop's
+  //          value inside the component that receives it — props are
+  //          read-only. They belong to the parent, and React expects data to
+  //          flow in one direction (top to bottom). If a child could reach
+  //          up and rewrite the parent's data directly, it would become
+  //          very hard to track where a value actually changed.
 
   return (
     <div>
       <h2>Section A — Props</h2>
-      <StudentBadge />
+      <StudentBadge name="Maria" grade={9} />
       {/* A1 + A2: Render two more StudentBadge components here */}
+      <StudentBadge name="Jordan" grade={10} />
+      <StudentBadge name="Priya" grade={11} />
 
       {/* A3: Render your TeacherCard here */}
-
+      <TeacherCard name="Mr. Brown" subject="Web Development" />
     </div>
   )
 }
@@ -100,7 +121,26 @@ function SectionA() {
 //
 // Write PlayerCard here:
 
+function PlayerCard(props) {
+  // ternary:
+  // let statusText = props.isActive ? 'Active' : 'Inactive'
 
+  let statusText
+
+  if (props.isActive) {
+    statusText = "Active"
+  } else {
+    statusText = "Inactive"
+  }
+
+  return (
+    <div>
+      <p>Name: {props.name}</p>
+      <p>Score: {props.score}</p>
+      <p>Status: {statusText}</p>
+    </div>
+  )
+}
 
 function SectionB() {
   // B2.
@@ -112,7 +152,9 @@ function SectionB() {
     <div>
       <h2>Section B — Props with Different Types</h2>
       {/* Render your PlayerCard components here */}
-
+      <PlayerCard name="LeBron" score={42} isActive={true} />
+      <PlayerCard name="Curry" score={31} isActive={false} />
+      <PlayerCard name="Messi" score={55} isActive={true} />
     </div>
   )
 }

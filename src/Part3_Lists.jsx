@@ -47,7 +47,16 @@ function SectionA() {
   // EXPLAIN: Why does React require a key prop on each list item?
   //          What happens if two items share the same key?
   //
-  //          answer:
+  //          answer: React uses the key prop to tell items in a list apart
+  //          from one render to the next. When the list changes — an item
+  //          is added, removed, or reordered — React compares the old keys
+  //          to the new keys to figure out exactly which items changed,
+  //          instead of re-rendering the entire list from scratch. If two
+  //          items share the same key, React cannot reliably tell them
+  //          apart, which can cause the wrong item to update, disappear, or
+  //          show stale data on the screen.
+
+  const highScorers = players.filter(player => player.score > 30)
 
   return (
     <div>
@@ -55,11 +64,29 @@ function SectionA() {
       <h3>All Players</h3>
       <ul>
         {/* A1: map players here: */}
+        {/* check how you are returning in the callback fn used in .map() */}
+        {/* 
+        option1: fn with curly brackets 
+          {players.map(player => { 
+          return <li key={player.id}>
+            {player.name} — {player.score}
+          </li>
+        })} */}
 
+        {players.map(player => ( // implicit
+          <li key={player.id}>
+            {player.name} — {player.score}
+          </li>
+        ))}
       </ul>
 
       {/* A2: filtered list goes here: */}
-
+      <h3>Score above 30</h3>
+      <ul>
+        {highScorers.map(player => (
+          <li key={player.id}>{player.name} — {player.score}</li>
+        ))}
+      </ul>
     </div>
   )
 }
@@ -80,7 +107,13 @@ function SectionA() {
 //
 // Write PlayerRow here:
 
-
+function PlayerRow(props) {
+  return (
+    <div>
+      {props.name} — {props.score}
+    </div>
+  )
+}
 
 function SectionB() {
   // B2.
@@ -94,13 +127,22 @@ function SectionB() {
   // EXPLAIN: What is the advantage of rendering a component inside .map()
   //          compared to mapping to a plain HTML element like <li>?
   //
-  //          answer:
+  //          answer: Mapping to a component instead of a plain element
+  //          means each item can have its own layout, styling, and even its
+  //          own internal logic, all defined in one place. If we ever need
+  //          to change how a single player is displayed, we only edit the
+  //          PlayerRow component once and every item in the list updates
+  //          automatically. A plain <li> can only ever be plain markup —
+  //          it can't carry its own structure or behavior the way a
+  //          component can.
 
   return (
     <div>
       <h2>Section B — Lists and Components</h2>
       {/* B2: map PlayerRow components here */}
-
+      {players.map(player => (
+        <PlayerRow key={player.id} name={player.name} score={player.score} />
+      ))}
     </div>
   )
 }
